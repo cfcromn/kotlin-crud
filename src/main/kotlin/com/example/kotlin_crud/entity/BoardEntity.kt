@@ -30,5 +30,10 @@ class BoardEntity(
     var createdAt: LocalDateTime? = null,
 
     @LastModifiedDate
-    var updatedAt: LocalDateTime? = null
-)
+    var updatedAt: LocalDateTime? = null,
+) {
+    fun updateBoard(title: String, content: String) {
+        this.title
+        this.content
+    }
+}
