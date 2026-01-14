@@ -1,9 +1,10 @@
 package com.example.kotlin_crud.service.impl
 
-import com.example.kotlin_crud.dto.request.CreateBoardRequest
+import com.example.kotlin_crud.dto.request.BoardRequest
 import com.example.kotlin_crud.entity.BoardEntity
 import com.example.kotlin_crud.repostiroy.BoardRepository
 import com.example.kotlin_crud.service.CreateBoardService
+import jakarta.transaction.Transactional
 import org.springframework.stereotype.Service
 
 @Service
@@ -13,7 +14,8 @@ class CreateBoardServiceImpl(
 
     ) : CreateBoardService {
 
-    override fun execute(request: CreateBoardRequest) {
+    @Transactional
+    override fun execute(request: BoardRequest) {
         val boardEntity = BoardEntity(
             title = request.title,
             content = request.content
